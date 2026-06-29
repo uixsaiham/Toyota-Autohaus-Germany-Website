@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #fff; }
+  ::selection { background: #EB0A1E; color: #fff; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes floaty2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes revealIn { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+  @keyframes revealClip { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+  [data-reveal] { opacity: 0; transform: translateY(34px); will-change: opacity, transform; }
+  [data-reveal][data-shown] { animation: revealIn .9s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--rd, 0ms); }
+  [data-tilt] { transform-style: preserve-3d; }
+  [data-tilt] [data-tilt-inner] { transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(40px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes heroTextIn { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes heroFadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes heroProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 56px 56px; } }
+  @keyframes spinSlow { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+  @media (max-width: 1100px) { [data-navlinks] { display: none !important; } }
+  @media (max-width: 720px) { nav { padding-left: 22px !important; padding-right: 22px !important; } }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</helmet>
+<div ref="{{ root }}" style="font-family: Inter, sans-serif; color: #111114; background: #fff; overflow-x: hidden; position: relative;">
+
+  <!-- NAV -->
+  <nav ref="{{ nav }}" onMouseLeave="{{ closeMenu }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.06);">
+    <!-- utility bar -->
+    <div data-utilbar="" style="display: flex; align-items: center; justify-content: space-between; padding: 7px 48px; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 12.5px; color: #6e6e73;">
+      <div style="display: flex; align-items: center; gap: 22px;">
+        <a href="tel:055190220" style="display: inline-flex; align-items: center; gap: 7px; color: #424245; text-decoration: none; font-weight: 500; transition: color .2s;" style-hover="{ color: '#EB0A1E' }">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M3 5c0 9.4 6.6 16 16 16l2.5-3.5-4.5-2-2 2c-3-1.4-5.6-4-7-7l2-2-2-4.5L3 5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+          0551 / 90 22 0
+        </a>
+        <span style="display: inline-flex; align-items: center; gap: 7px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 21c5-5 8-8.5 8-12a8 8 0 10-16 0c0 3.5 3 7 8 12z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8"></circle></svg>
+          Kasseler Landstraße 25, Göttingen
+        </span>
+        <span data-utilhide="" style="display: inline-flex; align-items: center; gap: 7px;">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #0a7d44;"></span>
+          Jetzt geöffnet · bis 18:00
+        </span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <sc-for list="{{ utilLinks }}" as="u" hint-placeholder-count="3">
+          <a href="{{ u.href }}" style="color: #6e6e73; text-decoration: none; font-weight: 500; transition: color .2s;" style-hover="{ color: '#111114' }">{{ u.label }}</a>
+        </sc-for>
+        <span style="display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: #111114;">DE <span style="color: #c4c4c9; font-weight: 400;">|</span> <span style="color: #9aa0a8; font-weight: 500;">EN</span></span>
+      </div>
+    </div>
+
+    <!-- main bar -->
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px 48px;">
+      <a href="#" style="display: flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: #EB0A1E; display: flex; align-items: center; justify-content: center;">
+          <div style="width: 13px; height: 9px; border: 2px solid #fff; border-radius: 50%;"></div>
+        </div>
+        <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.16em; color: #111114;">TOYOTA</span>
+        <span style="font-size: 13px; color: #86868b; letter-spacing: 0.04em; font-weight: 500; padding-left: 2px;">Autohaus</span>
+      </a>
+
+      <div data-navlinks="" style="display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; min-width: 0;">
+        <sc-for list="{{ navItems }}" as="l" hint-placeholder-count="6">
+          <a href="{{ l.href }}" onMouseEnter="{{ l.enter }}" onClick="{{ l.click }}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: {{ l.color }}; text-decoration: none; font-weight: 500; padding: 9px 15px; border-radius: 100px; background: {{ l.bg }}; transition: color .2s, background .2s; white-space: nowrap; cursor: pointer;">{{ l.label }}<sc-if value="{{ l.hasMenu }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; transition: transform .25s cubic-bezier(.16,1,.3,1); transform: {{ l.caret }};"><svg width="10" height="7" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></sc-if></a>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+        <button onClick="{{ openSearch }}" aria-label="Suche" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #111114; transition: background .2s, color .2s, border-color .2s;" style-hover="{ background: '#111114', color: '#fff', borderColor: '#111114' }">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9"></circle><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg>
+        </button>
+        <a href="#probefahrt" style="flex-shrink: 0; white-space: nowrap; font-size: 14px; font-weight: 600; color: #ffffff; background: #EB0A1E; padding: 11px 22px; border-radius: 100px; text-decoration: none; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s;" style-hover="{ transform: 'translateY(-2px)', boxShadow: '0 10px 24px rgba(235,10,30,0.32)' }">Probefahrt buchen</a>
+      </div>
+    </div>
+
+    <!-- MEGA / DROPDOWN PANEL -->
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div onMouseEnter="{{ keepMenu }}" style="position: absolute; left: 0; right: 0; top: 100%; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.22); animation: heroFadeIn .35s cubic-bezier(.16,1,.3,1) both;">
+        <!-- MODELLE mega -->
+        <sc-if value="{{ showModelMenu }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width: 1240px; margin: 0 auto; padding: 34px 48px 38px; display: grid; grid-template-columns: repeat(4, 1fr) 1.1fr; gap: 30px;">
+            <sc-for list="{{ megaCols }}" as="col" hint-placeholder-count="4">
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;">{{ col.head }}</div>
+                <div style="display: flex; flex-direction: column; gap: 3px;">
+                  <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+                    <a href="#modelle" onClick="{{ it.click }}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 500; color: #1d1d1f; text-decoration: none; padding: 8px 10px; margin: 0 -10px; border-radius: 10px; transition: background .18s, color .18s;" style-hover="{ background: '#f5f5f7', color: '#EB0A1E' }">{{ it.name }}<span style="font-size: 12px; color: #b3b8bf;">{{ it.tag }}</span></a>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <!-- featured -->
+            <div onClick="{{ megaFeatured.click }}" style="position: relative; border-radius: 18px; overflow: hidden; min-height: 220px; background: #0e0e10; cursor: pointer;">
+              <div style="position: absolute; inset: 0;">{{ megaFeatured.imgEl }}</div>
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.75));"></div>
+              <div style="position: absolute; left: 20px; bottom: 18px; z-index: 2; color: #fff;">
+                <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #ff8a96;">Neu · Vollelektrisch</div>
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 4px;">{{ megaFeatured.name }}</div>
+                <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #fff; background: #EB0A1E; padding: 8px 15px; border-radius: 100px;">Entdecken →</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <!-- SERVICE dropdown -->
+        <sc-if value="{{ showServiceMenu }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width: 1240px; margin: 0 auto; padding: 30px 48px 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+            <sc-for list="{{ serviceMenu }}" as="sm" hint-placeholder-count="6">
+              <a href="#service" onClick="{{ sm.click }}" style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 14px; text-decoration: none; transition: background .18s;" style-hover="{ background: '#f5f5f7' }">
+                <div style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px; background: rgba(235,10,30,0.08); display: flex; align-items: center; justify-content: center; color: #EB0A1E; font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 14px;">{{ sm.n }}</div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 600; color: #111114;">{{ sm.title }}</div>
+                  <div style="font-size: 13px; color: #86868b; margin-top: 3px; line-height: 1.4;">{{ sm.desc }}</div>
+                </div>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <div ref="{{ progress }}" style="position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%; background: #EB0A1E; transition: width .1s linear;"></div>
+  </nav>
+
+  <!-- HERO -->
+  <section ref="{{ heroSec }}" style="position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.02fr 1.18fr; align-items: stretch; overflow: hidden; background: #f4f4f6;">
+    <!-- architectural grid + drift -->
+    <div style="position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px); background-size: 56px 56px; animation: gridDrift 22s linear infinite; pointer-events: none;"></div>
+    <div ref="{{ heroBg }}" style="position: absolute; top: -8%; left: 34%; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(235,10,30,0.12), rgba(235,10,30,0) 68%); z-index: 0; pointer-events: none;"></div>
+
+    <!-- LEFT: editorial stage -->
+    <div style="position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 150px 56px 64px 64px;">
+      <div data-reveal="" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 100px; background: #fff; border: 1px solid rgba(0,0,0,0.07); margin-bottom: 34px; font-size: 12.5px; font-weight: 600; color: #424245; letter-spacing: 0.02em;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #EB0A1E;"></span>
+        Autohaus Göttingen · {{ heroCount }} Modelle live
+      </div>
+
+      <!-- model index counter -->
+      <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;">
+        <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: #EB0A1E; letter-spacing: 0.05em;">{{ heroIndexLabel }}</span>
+        <span style="height: 1px; width: 54px; background: rgba(0,0,0,0.18);"></span>
+        <span style="font-size: 13px; color: #86868b; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;">{{ heroModel.type }}</span>
+      </div>
+
+      <!-- ANIMATED NAME -->
+      <div style="overflow: hidden; padding-bottom: 6px;">{{ heroNameEl }}</div>
+
+      <!-- spec readout -->
+      <div style="display: flex; gap: 0; margin-top: 34px; border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1);">{{ heroSpecsEl }}</div>
+
+      <!-- price + CTAs -->
+      <div data-reveal="" style="display: flex; align-items: center; gap: 26px; margin-top: 32px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: baseline; gap: 8px;">
+          <span style="font-size: 14px; color: #86868b;">ab</span>
+          <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em;">{{ heroModel.price }}</span>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button onClick="{{ openHeroModel }}" data-magnetic="" style="font-size: 15px; font-weight: 600; color: #fff; background: #EB0A1E; border: none; padding: 15px 30px; border-radius: 100px; cursor: pointer; font-family: Inter, sans-serif; transition: background .25s, box-shadow .25s;" style-hover="{ background: '#c70819', boxShadow: '0 14px 30px -12px rgba(235,10,30,0.5)' }">Konfigurieren</button>
+          <a href="#probefahrt" data-magnetic="" style="font-size: 15px; font-weight: 600; color: #111114; background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.14); padding: 15px 30px; border-radius: 100px; text-decoration: none; transition: border-color .25s;" style-hover="{ borderColor: 'rgba(0,0,0,0.35)' }">Probefahrt</a>
+        </div>
+      </div>
+
+      <!-- model switcher -->
+      <div data-reveal="" style="display: flex; align-items: center; gap: 8px; margin-top: 48px; flex-wrap: wrap;">
+        <sc-for list="{{ heroSwitch }}" as="hs" hint-placeholder-count="6">
+          <button onClick="{{ hs.go }}" style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: {{ hs.color }}; background: {{ hs.bg }}; border: 1px solid {{ hs.border }}; padding: 9px 16px; border-radius: 100px; cursor: pointer; transition: all .25s; white-space: nowrap;">{{ hs.short }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- RIGHT: image stage -->
+    <div ref="{{ heroStage }}" style="position: relative; z-index: 2; overflow: hidden; min-height: 60vh;">
+      <!-- giant ghost number -->
+      <div style="position: absolute; top: 50%; left: -4%; transform: translateY(-50%); z-index: 1; font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 46vh; line-height: 0.7; color: rgba(0,0,0,0.05); letter-spacing: -0.05em; user-select: none; pointer-events: none;">{{ heroBigNum }}</div>
+      <!-- crossfading image layers -->
+      <sc-for list="{{ heroImages }}" as="hi" hint-placeholder-count="6">
+        <div ref="{{ hi.ref }}" style="position: absolute; inset: 0; z-index: 2; opacity: {{ hi.opacity }}; transform: {{ hi.transform }}; transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); will-change: opacity, transform;">{{ hi.imgEl }}</div>
+      </sc-for>
+      <div style="position: absolute; inset: 0; z-index: 3; background: linear-gradient(90deg, #0f0c0800, rgba(244,244,246,0) 20%); pointer-events: none"></div>
+
+      <!-- floating live spec chip -->
+      <div ref="{{ floatA }}" style="position: absolute; right: 34px; top: 130px; z-index: 4; will-change: transform;">
+        <div style="background: rgba(255,255,255,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.6); border-radius: 16px; padding: 15px 20px; box-shadow: 0 20px 50px -22px rgba(0,0,0,0.4); animation: floaty 6s ease-in-out infinite;">
+          <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #111114;">{{ heroModel.spec1 }}</div>
+          <div style="font-size: 11px; color: #6e6e73; margin-top: 2px;">{{ heroModel.spec1l }}</div>
+        </div>
+      </div>
+
+      <!-- autoplay control + progress -->
+      <div style="position: absolute; right: 34px; bottom: 38px; z-index: 5; display: flex; align-items: center; gap: 14px;">
+        <button onClick="{{ heroPrev }}" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; font-size: 17px; color: #111114; display: flex; align-items: center; justify-content: center; transition: background .2s;" style-hover="{ background: '#fff' }">‹</button>
+        <div style="position: relative; width: 90px; height: 3px; background: rgba(0,0,0,0.12); border-radius: 3px; overflow: hidden;">
+          <div ref="{{ heroProgEl }}" style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #EB0A1E; transform-origin: left; transform: scaleX(0);"></div>
+        </div>
+        <button onClick="{{ heroNext }}" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; font-size: 17px; color: #111114; display: flex; align-items: center; justify-content: center; transition: background .2s;" style-hover="{ background: '#fff' }">›</button>
+      </div>
+    </div>
+
+    <!-- vertical scroll cue -->
+    <div style="position: absolute; left: 64px; bottom: 30px; z-index: 4; display: flex; align-items: center; gap: 12px; color: #86868b; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">
+      <span style="display: block; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); position: relative;"><span style="position: absolute; left: 50%; top: 5px; width: 1px; height: 7px; background: #EB0A1E; transform: translateX(-50%); animation: floaty 1.6s ease-in-out infinite;"></span></span>
+      Scrollen
+    </div>
+  </section>
+
+  <!-- VEHICLE FINDER -->
+  <section id="finder" style="position: relative; padding: 110px 48px; background: #fff;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div data-reveal="" style="text-align: center; margin-bottom: 44px;">
+        <div style="font-size: 13px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px;">Fahrzeug-Finder</div>
+        <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em;">Finden Sie Ihr Toyota.</h2>
+      </div>
+      <div data-reveal="" style="position: relative; z-index: 20; background: #f5f5f7; border-radius: 28px; padding: 14px; box-shadow: 0 30px 70px -50px rgba(0,0,0,0.4);">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 10px; align-items: stretch;">
+          <sc-for list="{{ finderFields }}" as="f" hint-placeholder-count="4">
+            <div style="position: relative; z-index: {{ f.zindex }};">
+              <div onClick="{{ f.toggle }}" style="background: #fff; border-radius: 18px; padding: 16px 20px; cursor: pointer; border: 1.5px solid {{ f.borderColor }}; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s, border-color .2s;" style-hover="{ transform: 'translateY(-3px)', boxShadow: '0 14px 30px -16px rgba(0,0,0,0.25)' }">
+                <div style="font-size: 11px; font-weight: 600; color: #86868b; letter-spacing: 0.08em; text-transform: uppercase;">{{ f.label }}</div>
+                <div style="font-size: 16px; font-weight: 600; margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 12px;"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ f.value }}</span> <span style="flex-shrink: 0; display: inline-flex; transition: transform .25s cubic-bezier(.16,1,.3,1); transform: {{ f.caret }};"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="#86868b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+              </div>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 30; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 24px 50px -20px rgba(0,0,0,0.35); border: 1px solid rgba(0,0,0,0.06);">
+                  <sc-for list="{{ f.options }}" as="opt" hint-placeholder-count="3">
+                    <div onClick="{{ opt.select }}" style="padding: 11px 14px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: {{ opt.color }}; background: {{ opt.bg }}; transition: background .15s;" style-hover="{ background: '#f3f3f5' }">{{ opt.label }} <span style="color: #EB0A1E; font-size: 13px; opacity: {{ opt.check }};">✓</span></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <button style="background: #EB0A1E; color: #fff; border: none; border-radius: 18px; padding: 0 30px; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 9px; transition: background .25s, transform .25s;" style-hover="{ background: '#c70819', transform: 'translateY(-3px)' }" onClick="{{ search }}">
+            <span ref="{{ resultLabel }}">{{ resultCount }} Modelle</span>
+          </button>
+        </div>
+      </div>
+      <div data-reveal="" style="position: relative; z-index: 1; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 24px;">
+        <sc-for list="{{ quickChips }}" as="c" hint-placeholder-count="5">
+          <span onClick="{{ c.select }}" style="font-size: 13px; font-weight: 500; color: {{ c.color }}; background: {{ c.bg }}; border: 1px solid {{ c.border }}; padding: 9px 18px; border-radius: 100px; cursor: pointer; transition: border-color .2s, color .2s, background .2s;" style-hover="{ borderColor: '#EB0A1E', color: '#EB0A1E' }">{{ c.label }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MODELS -->
+  <section id="modelle" style="padding: 110px 0 110px; background: linear-gradient(180deg, #fff 0%, #f7f7f9 100%); overflow: hidden;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 48px;">
+      <div data-reveal="" style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px;">Modellpalette</div>
+          <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em;">Ausgewählte Modelle.</h2>
+        </div>
+        <!-- rail controls -->
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <a href="#" style="font-size: 15px; font-weight: 600; color: #111114; text-decoration: none; border-bottom: 2px solid #EB0A1E; padding-bottom: 3px;">Alle 14 →</a>
+          <div style="display: flex; gap: 8px;">
+            <button onClick="{{ railPrev }}" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 18px; color: #111114; transition: background .2s, color .2s, transform .2s;" style-hover="{ background: '#0e0e10', color: '#fff', transform: 'translateY(-2px)' }">‹</button>
+            <button onClick="{{ railNext }}" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 18px; color: #111114; transition: background .2s, color .2s, transform .2s;" style-hover="{ background: '#0e0e10', color: '#fff', transform: 'translateY(-2px)' }">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- horizontal snap rail -->
+    <div ref="{{ railEl }}" style="display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 38px 48px 30px; scrollbar-width: none; -ms-overflow-style: none;">
+      <sc-for list="{{ models }}" as="m" hint-placeholder-count="6">
+        <div data-reveal="" onClick="{{ m.open }}" style="scroll-snap-align: start; flex: 0 0 clamp(330px, 40vw, 480px); position: relative; border-radius: 26px; overflow: hidden; cursor: pointer; background: #0e0e10; aspect-ratio: 3/4; transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s;" style-hover="{ transform: 'translateY(-10px)', boxShadow: '0 50px 80px -45px rgba(0,0,0,0.5)' }">
+          <!-- image -->
+          <div style="position: absolute; inset: 0; overflow: hidden;">
+            <div style="position: absolute; inset: 0; transition: transform .7s cubic-bezier(.16,1,.3,1);" style-hover="{ transform: 'scale(1.07)' }">{{ m.imgEl }}</div>
+          </div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0.82) 100%);"></div>
+          <!-- tag -->
+          <span style="position: absolute; top: 22px; left: 22px; z-index: 3; font-size: 11px; font-weight: 600; color: {{ m.tagColor }}; background: {{ m.tagBg }}; padding: 7px 13px; border-radius: 100px; letter-spacing: 0.04em;">{{ m.tag }}</span>
+          <!-- index -->
+          <span style="position: absolute; top: 20px; right: 24px; z-index: 3; font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: rgba(255,255,255,0.55);">{{ m.idxLabel }}</span>
+          <!-- content -->
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 28px 28px 30px; color: #fff;">
+            <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em;">{{ m.name }}</div>
+            <div style="font-size: 14px; color: rgba(255,255,255,0.72); margin-top: 3px;">{{ m.type }}</div>
+            <div style="display: flex; gap: 26px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18);">
+              <div>
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ m.spec1 }}</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.55);">{{ m.spec1l }}</div>
+              </div>
+              <div>
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ m.spec2 }}</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.55);">{{ m.spec2l }}</div>
+              </div>
+              <div style="margin-left: auto; text-align: right;">
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ m.price }}</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.55);">ab Preis</div>
+              </div>
+            </div>
+            <div style="display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 13px; font-weight: 600; color: #fff; background: #EB0A1E; padding: 11px 20px; border-radius: 100px;">Konfigurieren →</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- rail progress -->
+    <div style="max-width: 1240px; margin: 8px auto 0; padding: 0 48px;">
+      <div style="height: 3px; background: rgba(0,0,0,0.08); border-radius: 3px; overflow: hidden;">
+        <div ref="{{ railProgEl }}" style="height: 100%; width: 22%; background: #EB0A1E; border-radius: 3px; transition: width .2s linear, margin-left .2s linear;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE BAND -->
+  <div style="background: #fff; border-top: 1px solid rgba(0,0,0,0.06); border-bottom: 1px solid rgba(0,0,0,0.06); overflow: hidden; padding: 26px 0;">
+    <div ref="{{ marquee }}" style="display: flex; gap: 0; width: max-content; animation: marquee 32s linear infinite;">
+      <sc-for list="{{ marqueeItems }}" as="mq" hint-placeholder-count="8">
+        <div style="display: flex; align-items: center; gap: 26px; padding: 0 26px;">
+          <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -0.02em; color: {{ mq.color }}; white-space: nowrap;">{{ mq.text }}</span>
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #EB0A1E; flex-shrink: 0;"></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ELECTRIFICATION -->
+  <section id="elektro" style="position: relative; padding: 130px 48px; background: #0e0e10; color: #fff; overflow: hidden;">
+    <div ref="{{ elecGlow }}" style="position: absolute; top: 20%; right: 12%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(235,10,30,0.22), rgba(235,10,30,0) 68%); z-index: 0;"></div>
+    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto;">
+      <div data-reveal="" style="max-width: 60ch;">
+        <div style="font-size: 13px; font-weight: 600; color: #ff5a6a; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px;">Elektrifizierung</div>
+        <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 68px); line-height: 1.0; letter-spacing: -0.03em;">Die Zukunft fährt<br>bereits heute.</h2>
+        <p style="margin-top: 26px; font-size: clamp(16px, 1.7vw, 21px); line-height: 1.55; color: rgba(255,255,255,0.62); max-width: 48ch;">Vom selbstladenden Vollhybrid bis zum reinen Elektroantrieb — Toyota bietet für jeden Weg die passende Elektrifizierung. Effizient, leise und durchdacht.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 70px; background: rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden;">
+        <sc-for list="{{ elecStats }}" as="s" hint-placeholder-count="4">
+          <div data-reveal="" style="background: #0e0e10; padding: 38px 30px;">
+            <div data-countup="" data-to="{{ s.to }}" data-prefix="{{ s.prefix }}" data-suffix="{{ s.suffix }}" style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(38px, 4.5vw, 58px); letter-spacing: -0.03em; line-height: 1;">{{ s.value }}</div>
+            <div style="font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 12px; line-height: 1.4;">{{ s.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="service" style="padding: 120px 48px; background: #fff;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div data-reveal="" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-bottom: 18px;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px;">Service &amp; Betreuung</div>
+          <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em;">Rundum betreut.</h2>
+        </div>
+        <p style="font-size: 16px; color: #6e6e73; line-height: 1.6; max-width: 42ch; justify-self: end;">Von der ersten Inspektion bis zur Anschlussgarantie — alles aus einer Hand, transparent und zum Festpreis.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 50px; align-items: stretch; margin-top: 44px;">
+        <!-- numbered list -->
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ serviceList }}" as="s" hint-placeholder-count="4">
+            <div onMouseEnter="{{ s.hover }}" onClick="{{ s.hover }}" style="position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 30px 8px; border-top: 1px solid rgba(0,0,0,0.1); cursor: pointer;">
+              <div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #EB0A1E; transform: scaleX({{ s.barScale }}); transform-origin: left; transition: transform .5s cubic-bezier(.16,1,.3,1);"></div>
+              <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: {{ s.numColor }}; transition: color .3s; min-width: 24px;">{{ s.n }}</span>
+              <div>
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.02em; color: {{ s.titleColor }}; transition: color .3s; transform: translateX({{ s.shift }}); transition: color .3s, transform .4s cubic-bezier(.16,1,.3,1);">{{ s.title }}</div>
+                <div style="overflow: hidden; max-height: {{ s.descMax }}; opacity: {{ s.descOp }}; transition: max-height .5s cubic-bezier(.16,1,.3,1), opacity .4s, margin-top .4s; margin-top: {{ s.descMargin }};">
+                  <p style="font-size: 15px; color: #6e6e73; line-height: 1.55; margin: 0; max-width: 46ch;">{{ s.desc }}</p>
+                </div>
+              </div>
+              <span style="font-size: 22px; color: {{ s.arrowColor }}; transition: color .3s, transform .4s cubic-bezier(.16,1,.3,1); transform: translateX({{ s.arrowShift }});">→</span>
+            </div>
+          </sc-for>
+          <div style="border-top: 1px solid rgba(0,0,0,0.1);"></div>
+        </div>
+
+        <!-- media reveal panel -->
+        <div style="position: relative; border-radius: 26px; overflow: hidden; min-height: 460px; background: #0e0e10;">
+          <sc-for list="{{ serviceImages }}" as="si" hint-placeholder-count="4">
+            <div style="position: absolute; inset: 0; opacity: {{ si.opacity }}; transform: {{ si.scale }}; transition: opacity .8s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1);">{{ si.imgEl }}</div>
+          </sc-for>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,16,0.1) 40%, rgba(14,14,16,0.8) 100%);"></div>
+          <div style="position: absolute; left: 28px; right: 28px; bottom: 28px; z-index: 2; color: #fff;">
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #ff8a96;">{{ serviceActive.kicker }}</div>
+            <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; margin-top: 6px;">{{ serviceActive.title }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALER NETWORK -->
+  <section id="haendler" style="padding: 110px 48px; background: #f7f7f9;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div data-reveal="" style="margin-bottom: 48px;">
+        <div style="font-size: 13px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px;">Händlernetz</div>
+        <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em;">In Ihrer Nähe.</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px;">
+        <div data-reveal="" style="position: relative; border-radius: 24px; overflow: hidden; min-height: 440px; background: linear-gradient(160deg, #eef1f4 0%, #e6eaef 100%);">
+          <iframe title="Standortkarte Toyota" src="{{ mapSrc }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"></iframe>
+          <!-- active city label -->
+          <div style="position: absolute; top: 18px; left: 18px; z-index: 4; display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: #111114; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 9px 15px; border-radius: 100px; box-shadow: 0 6px 18px -8px rgba(0,0,0,0.3); pointer-events: none;">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #EB0A1E;"></span>
+            Toyota {{ activeDealer.city }}
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <sc-for list="{{ dealers }}" as="d" hint-placeholder-count="4">
+            <div data-reveal="" onClick="{{ d.select }}" style="background: {{ d.bg }}; color: {{ d.fg }}; border-radius: 18px; padding: 22px 26px; cursor: pointer; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s, background .3s;" style-hover="{ transform: 'translateX(6px)', boxShadow: '0 16px 36px -22px rgba(0,0,0,0.3)' }">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ d.city }}</div>
+                <span style="font-size: 12px; font-weight: 600; color: {{ d.distColor }};">{{ d.dist }}</span>
+              </div>
+              <div style="font-size: 14px; color: {{ d.addrColor }}; margin-top: 5px;">{{ d.addr }}</div>
+            </div>
+          </sc-for>
+          <div data-reveal="" style="background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; padding: 24px 26px; margin-top: 4px;">
+            <div style="font-size: 11px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px;">Ausgewählter Standort</div>
+            <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 22px;">Toyota {{ activeDealer.city }}</div>
+            <div style="font-size: 14px; color: #86868b; margin-top: 4px;">{{ activeDealer.addr }}</div>
+            <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 18px;">
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: #86868b;">Telefon</span><span style="font-weight: 600;">{{ activeDealer.phone }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: #86868b;">Öffnungszeiten</span><span style="font-weight: 600;">{{ activeDealer.hours }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: #86868b;">Berater vor Ort</span><span style="font-weight: 600;">{{ activeDealer.team }}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section id="technologie" style="padding: 120px 48px; background: #0e0e10; color: #fff; overflow: hidden;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div data-reveal="" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 48px;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #ff5a6a; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;">Technologie</div>
+          <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.0; letter-spacing: -0.03em;">Intelligenz, die schützt.</h2>
+        </div>
+        <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 14px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em;">{{ techIndexLabel }}</div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; align-items: stretch;">
+        <!-- media panel -->
+        <div data-reveal="" style="position: relative; border-radius: 26px; overflow: hidden; min-height: 520px; background: #16181b;">
+          <sc-for list="{{ techImages }}" as="ti" hint-placeholder-count="3">
+            <div style="position: absolute; inset: 0; opacity: {{ ti.opacity }}; transform: {{ ti.scale }}; transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1);">{{ ti.imgEl }}</div>
+          </sc-for>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,16,0.25) 0%, rgba(14,14,16,0) 30%, rgba(14,14,16,0.85) 100%);"></div>
+          <!-- tagline chip -->
+          <div style="position: absolute; top: 24px; left: 24px; z-index: 2; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: rgba(235,10,30,0.9); padding: 8px 15px; border-radius: 100px;">{{ techActive.tagline }}</div>
+          <!-- floating stat -->
+          <div style="position: absolute; left: 28px; bottom: 30px; z-index: 2;">{{ techStatEl }}</div>
+          <!-- progress -->
+          <div style="position: absolute; right: 28px; bottom: 34px; z-index: 2; width: 120px; height: 3px; background: rgba(255,255,255,0.18); border-radius: 3px; overflow: hidden;">
+            <div ref="{{ techProg }}" style="position: absolute; inset: 0; background: #EB0A1E; transform-origin: left; transform: scaleX(0);"></div>
+          </div>
+        </div>
+
+        <!-- accordion list -->
+        <div data-reveal="" style="display: flex; flex-direction: column; justify-content: center;">
+          <sc-for list="{{ techList }}" as="tl" hint-placeholder-count="3">
+            <div onClick="{{ tl.select }}" style="cursor: pointer; padding: 26px 4px; border-bottom: 1px solid {{ tl.rowBorder }}; transition: border-color .4s;">
+              <div style="display: flex; align-items: baseline; gap: 16px;">
+                <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 15px; color: {{ tl.numColor }}; transition: color .3s; min-width: 26px;">{{ tl.n }}</span>
+                <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: clamp(20px, 2vw, 27px); letter-spacing: -0.02em; color: {{ tl.titleColor }}; transition: color .3s;">{{ tl.title }}</span>
+              </div>
+              <div style="overflow: hidden; max-height: {{ tl.descMax }}; opacity: {{ tl.descOpacity }}; margin-top: {{ tl.descMargin }}; padding-left: 42px; transition: max-height .5s cubic-bezier(.16,1,.3,1), opacity .5s, margin-top .5s;">
+                <p style="font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.66); margin: 0;">{{ tl.desc }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER STORIES -->
+  <section style="padding: 120px 48px; background: #f7f7f9; overflow: hidden;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div data-reveal="" style="margin-bottom: 54px;">
+        <div style="font-size: 13px; font-weight: 600; color: #EB0A1E; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px;">Kundenstimmen</div>
+        <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em;">Vertrauen, das bleibt.</h2>
+      </div>
+      <div data-reveal="" style="display: grid; grid-template-columns: 1.55fr 1fr; gap: 50px; align-items: center;">
+        <!-- big quote -->
+        <div style="position: relative;">
+          <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 120px; line-height: 0.6; color: rgba(235,10,30,0.14); height: 56px;">“</div>
+          <div style="font-size: 19px; color: #EB0A1E; letter-spacing: 3px; margin-bottom: 20px;">★★★★★</div>
+          <div style="min-height: 168px;">{{ storyQuoteEl }}</div>
+          <div style="display: flex; align-items: center; gap: 22px; margin-top: 34px;">
+            <div style="display: flex; gap: 10px;">
+              <button onClick="{{ storyPrev }}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 18px; color: #111114; transition: background .2s, transform .2s;" style-hover="{ background: '#0e0e10', color: '#fff', transform: 'translateY(-2px)' }">‹</button>
+              <button onClick="{{ storyNext }}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 18px; color: #111114; transition: background .2s, transform .2s;" style-hover="{ background: '#0e0e10', color: '#fff', transform: 'translateY(-2px)' }">›</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <sc-for list="{{ storyDots }}" as="sd" hint-placeholder-count="3">
+                <span onClick="{{ sd.go }}" style="width: {{ sd.w }}; height: 8px; border-radius: 100px; background: {{ sd.bg }}; cursor: pointer; transition: width .4s cubic-bezier(.16,1,.3,1), background .3s;"></span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <!-- portrait card -->
+        <div style="position: relative;">
+          <div style="position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; background: repeating-linear-gradient(135deg, #e6e8eb, #e6e8eb 8px, #dde0e4 8px, #dde0e4 16px); box-shadow: 0 40px 80px -50px rgba(0,0,0,0.5);">
+            {{ storyAvatarEl }}
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6));"></div>
+            <div style="position: absolute; left: 24px; bottom: 22px; z-index: 2; color: #fff;">
+              <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 21px;">{{ storyActive.name }}</div>
+              <div style="font-size: 13px; opacity: 0.82; margin-top: 2px;">{{ storyActive.role }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST DRIVE CTA -->
+  <section id="probefahrt" style="padding: 130px 48px; background: #EB0A1E; color: #fff; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -20%; left: -5%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);"></div>
+    <div data-reveal="" style="position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+      <div>
+        <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 76px); line-height: 0.98; letter-spacing: -0.03em;">Erleben Sie<br>es selbst.</h2>
+        <p style="margin-top: 22px; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.5; color: rgba(255,255,255,0.86); max-width: 38ch;">Vereinbaren Sie eine kostenlose Probefahrt — unverbindlich, an Ihrem Wunschtermin.</p>
+        <div style="display: flex; gap: 28px; margin-top: 32px;">
+          <div><div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 30px;">48h</div><div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px;">Terminbestätigung</div></div>
+          <div><div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 30px;">0 €</div><div style="font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px;">unverbindlich</div></div>
+        </div>
+      </div>
+      <sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #fff; border-radius: 24px; padding: 44px 38px; text-align: center; color: #111114;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(10,125,68,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+            <div style="width: 26px; height: 14px; border-left: 3px solid #0a7d44; border-bottom: 3px solid #0a7d44; transform: rotate(-45deg) translate(2px,-3px);"></div>
+          </div>
+          <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 26px;">Anfrage gesendet!</div>
+          <p style="font-size: 15px; color: #6e6e73; line-height: 1.5; margin-top: 12px;">Vielen Dank, {{ booking.name }}. Wir bestätigen Ihre Probefahrt mit dem {{ booking.model }} in {{ booking.dealer }} innerhalb von 48 Stunden.</p>
+          <button onClick="{{ resetBooking }}" style="margin-top: 24px; background: #111114; color: #fff; border: none; border-radius: 100px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: Inter, sans-serif; cursor: pointer;">Weitere Probefahrt</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ bookingFormVisible }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitBooking }}" style="background: #fff; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.5);">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 12px; font-weight: 600; color: #86868b; letter-spacing: 0.04em;">Modell</label>
+            <select value="{{ booking.model }}" onChange="{{ setBookModel }}" style="appearance: none; -webkit-appearance: none; -moz-appearance: none; font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; color: #111114; padding: 13px 42px 13px 14px; border: 1.5px solid rgba(0,0,0,0.12); border-radius: 12px; background-color: #fff; background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22 fill=%22none%22&gt;&lt;path d=%22M1 1.5L6 6.5L11 1.5%22 stroke=%22%2386868b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/&gt;&lt;/svg&gt;'); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; outline: none;">
+              <sc-for list="{{ bookModels }}" as="bm" hint-placeholder-count="6"><option value="{{ bm }}">{{ bm }}</option></sc-for>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 12px; font-weight: 600; color: #86868b; letter-spacing: 0.04em;">Name</label>
+              <input value="{{ booking.name }}" onChange="{{ setBookName }}" onInput="{{ setBookName }}" placeholder="Max Mustermann" style="font-family: Inter, sans-serif; font-size: 15px; color: #111114; padding: 13px 14px; border: 1.5px solid {{ nameBorder }}; border-radius: 12px; outline: none;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 12px; font-weight: 600; color: #86868b; letter-spacing: 0.04em;">Wunschtermin</label>
+              <input type="date" value="{{ booking.date }}" onChange="{{ setBookDate }}" style="font-family: Inter, sans-serif; font-size: 15px; color: #111114; padding: 13px 14px; border: 1.5px solid {{ dateBorder }}; border-radius: 12px; outline: none;">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 12px; font-weight: 600; color: #86868b; letter-spacing: 0.04em;">E-Mail</label>
+            <input value="{{ booking.email }}" onChange="{{ setBookEmail }}" onInput="{{ setBookEmail }}" placeholder="max@email.de" style="font-family: Inter, sans-serif; font-size: 15px; color: #111114; padding: 13px 14px; border: 1.5px solid {{ emailBorder }}; border-radius: 12px; outline: none;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 12px; font-weight: 600; color: #86868b; letter-spacing: 0.04em;">Standort</label>
+            <select value="{{ booking.dealer }}" onChange="{{ setBookDealer }}" style="appearance: none; -webkit-appearance: none; -moz-appearance: none; font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; color: #111114; padding: 13px 42px 13px 14px; border: 1.5px solid rgba(0,0,0,0.12); border-radius: 12px; background-color: #fff; background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22 fill=%22none%22&gt;&lt;path d=%22M1 1.5L6 6.5L11 1.5%22 stroke=%22%2386868b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/&gt;&lt;/svg&gt;'); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; outline: none;">
+              <sc-for list="{{ bookDealers }}" as="bd" hint-placeholder-count="4"><option value="{{ bd }}">{{ bd }}</option></sc-for>
+            </select>
+          </div>
+          <button type="submit" style="margin-top: 6px; background: #EB0A1E; color: #fff; border: none; border-radius: 12px; padding: 15px; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif; cursor: pointer; transition: background .25s, transform .2s;" style-hover="{ background: '#c70819', transform: 'translateY(-2px)' }">Probefahrt anfragen</button>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- CINEMATIC FOOTER -->
+  <footer style="position: relative; background: #08080a; color: #fff; overflow: hidden;">
+    <!-- ambient glow -->
+    <div style="position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 900px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(235,10,30,0.16), rgba(235,10,30,0) 65%); pointer-events: none;"></div>
+
+    <!-- top CTA strip -->
+    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 88px 48px 64px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+      <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #ff5a6a; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px;">Bleiben wir in Kontakt</div>
+          <h2 style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 64px); line-height: 0.98; letter-spacing: -0.03em; max-width: 16ch;">Ihre nächste Fahrt beginnt hier.</h2>
+        </div>
+        <!-- newsletter -->
+        <div>
+          <div style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 18px;">Neue Modelle, Angebote und Termine — kompakt in Ihr Postfach.</div>
+          <sc-if value="{{ newsletterDone }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: rgba(10,125,68,0.14); border: 1px solid rgba(10,125,68,0.4); border-radius: 14px;">
+              <div style="width: 22px; height: 12px; border-left: 2.5px solid #36d07f; border-bottom: 2.5px solid #36d07f; transform: rotate(-45deg) translate(2px,-2px); flex-shrink: 0;"></div>
+              <span style="font-size: 14px; color: #fff;">Danke! Sie sind angemeldet.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ newsletterFormVisible }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ submitNewsletter }}" style="display: flex; gap: 10px; align-items: stretch;">
+              <input value="{{ newsletterEmail }}" onInput="{{ setNewsletter }}" placeholder="E-Mail-Adresse" style="flex: 1; min-width: 0; font-family: Inter, sans-serif; font-size: 15px; color: #fff; background: rgba(255,255,255,0.07); border: 1px solid {{ newsletterBorder }}; border-radius: 12px; padding: 14px 16px; outline: none;" />
+              <button type="submit" style="flex-shrink: 0; font-size: 14px; font-weight: 600; color: #fff; background: #EB0A1E; border: none; border-radius: 12px; padding: 0 24px; cursor: pointer; font-family: Inter, sans-serif; transition: background .25s, transform .2s;" style-hover="{ background: '#c70819', transform: 'translateY(-2px)' }">Abonnieren</button>
+            </form>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- link grid -->
+    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 56px 48px 40px;">
+      <div style="display: grid; grid-template-columns: 1.5fr repeat(3, 1fr) 1.2fr; gap: 40px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 11px; margin-bottom: 20px;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: #EB0A1E; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 13px; height: 9px; border: 2px solid #fff; border-radius: 50%;"></div>
+            </div>
+            <span style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.16em;">TOYOTA</span>
+          </div>
+          <p style="font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 30ch;">Ihr Toyota Autohaus in Göttingen. Deutsche Präzision, japanische Zuverlässigkeit — seit über 30 Jahren.</p>
+          <div style="display: flex; gap: 10px; margin-top: 26px;">
+            <sc-for list="{{ socials }}" as="so" hint-placeholder-count="4">
+              <a href="#" aria-label="{{ so }}" style="width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: rgba(255,255,255,0.7); text-decoration: none; transition: background .25s, color .25s, border-color .25s, transform .25s;" style-hover="{ background: '#EB0A1E', color: '#fff', borderColor: '#EB0A1E', transform: 'translateY(-3px)' }">{{ so }}</a>
+            </sc-for>
+          </div>
+        </div>
+        <sc-for list="{{ footerCols }}" as="col" hint-placeholder-count="3">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;">{{ col.head }}</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+                <a href="#" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: rgba(255,255,255,0.72); text-decoration: none; transition: color .2s, gap .2s; width: fit-content;" style-hover="{ color: '#fff', gap: '13px' }">{{ it }}<span style="color: #EB0A1E; opacity: 0; transition: opacity .2s;" style-hover="{ opacity: 1 }">→</span></a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <!-- contact / hours card -->
+        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 24px;">
+          <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 16px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #36d07f;"></span>
+            <span style="font-size: 13px; font-weight: 600; color: #36d07f;">Jetzt geöffnet</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <sc-for list="{{ footerHours }}" as="h" hint-placeholder-count="3">
+              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="color: rgba(255,255,255,0.5);">{{ h.day }}</span><span style="color: rgba(255,255,255,0.85); font-weight: 500;">{{ h.time }}</span></div>
+            </sc-for>
+          </div>
+          <a href="tel:055190220" style="display: flex; align-items: center; gap: 9px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; transition: color .2s;" style-hover="{ color: '#ff5a6a' }">0551 / 90 22 0</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom bar -->
+    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 22px 48px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <div style="display: flex; gap: 22px; flex-wrap: wrap;">
+        <sc-for list="{{ footerLegal }}" as="lg" hint-placeholder-count="4">
+          <a href="#" style="font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color .2s;" style-hover="{ color: '#fff' }">{{ lg }}</a>
+        </sc-for>
+      </div>
+      <div style="font-size: 13px; color: rgba(255,255,255,0.45);">© 2026 Toyota Autohaus Göttingen</div>
+    </div>
+
+    <!-- kinetic wordmark -->
+    <div ref="{{ footerMark }}" style="position: relative; z-index: 1; font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: clamp(80px, 22vw, 360px); line-height: 0.74; letter-spacing: -0.04em; color: rgba(255,255,255,0.05); text-align: center; padding-top: 14px; user-select: none; white-space: nowrap; will-change: transform;">TOYOTA</div>
+  </footer>
+
+  <!-- SEARCH OVERLAY -->
+  <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSearch }}" style="position: fixed; inset: 0; z-index: 210; background: rgba(10,10,12,0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: flex-start; justify-content: center; padding: 90px 24px 24px; animation: backdropIn .3s ease both;">
+      <div onClick="{{ stop }}" style="width: 100%; max-width: 720px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 50px 100px -40px rgba(0,0,0,0.55); animation: modalIn .45s cubic-bezier(.16,1,.3,1) both;">
+        <!-- search input -->
+        <div style="display: flex; align-items: center; gap: 14px; padding: 22px 24px; border-bottom: 1px solid rgba(0,0,0,0.08);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#86868b" stroke-width="1.9"></circle><path d="M20 20l-3.5-3.5" stroke="#86868b" stroke-width="1.9" stroke-linecap="round"></path></svg>
+          <input ref="{{ searchInput }}" value="{{ searchQuery }}" onInput="{{ setSearch }}" placeholder="Modell, Antrieb oder Karosserie suchen…" style="flex: 1; border: none; outline: none; font-family: Inter, sans-serif; font-size: 19px; font-weight: 500; color: #111114; background: transparent;" />
+          <button onClick="{{ closeSearch }}" style="flex-shrink: 0; font-size: 12px; font-weight: 600; color: #6e6e73; background: #f3f3f5; border: none; border-radius: 8px; padding: 7px 11px; cursor: pointer; font-family: Inter, sans-serif;">ESC</button>
+        </div>
+
+        <!-- tags -->
+        <div style="padding: 20px 24px 8px;">
+          <div style="font-size: 11px; font-weight: 600; color: #86868b; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 13px;">Beliebte Suchen</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+            <sc-for list="{{ searchTags }}" as="tg" hint-placeholder-count="6">
+              <span onClick="{{ tg.click }}" style="font-size: 13px; font-weight: 500; color: {{ tg.color }}; background: {{ tg.bg }}; border: 1px solid {{ tg.border }}; padding: 8px 15px; border-radius: 100px; cursor: pointer; transition: all .2s;" style-hover="{ borderColor: '#EB0A1E', color: '#EB0A1E' }">{{ tg.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- results -->
+        <div style="padding: 14px 12px 16px; max-height: 46vh; overflow-y: auto;">
+          <div style="font-size: 11px; font-weight: 600; color: #86868b; letter-spacing: 0.1em; text-transform: uppercase; margin: 6px 12px 10px;">{{ searchCountLabel }}</div>
+          <sc-for list="{{ searchResults }}" as="r" hint-placeholder-count="4">
+            <div onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 14px; cursor: pointer; transition: background .18s;" style-hover="{ background: '#f5f5f7' }">
+              <div style="flex-shrink: 0; width: 84px; height: 56px; border-radius: 10px; overflow: hidden; background: #eef0f2;">{{ r.imgEl }}</div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #111114;">{{ r.name }}</div>
+                <div style="font-size: 13px; color: #86868b; margin-top: 2px;">{{ r.type }}</div>
+              </div>
+              <div style="text-align: right; flex-shrink: 0;">
+                <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #111114;">{{ r.price }}</div>
+                <div style="font-size: 12px; font-weight: 600; color: #EB0A1E; margin-top: 2px;">Konfigurieren →</div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ searchEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align: center; padding: 34px 20px; color: #86868b;">
+              <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #111114;">Keine Treffer</div>
+              <div style="font-size: 14px; margin-top: 6px;">Versuchen Sie „SUV", „Elektro" oder „Hybrid".</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- CONFIGURATOR MODAL -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position: fixed; inset: 0; z-index: 200; background: rgba(10,10,12,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 32px; animation: backdropIn .3s ease both;">
+      <div onClick="{{ stop }}" style="background: #fff; border-radius: 28px; overflow: hidden; width: 100%; max-width: 940px; max-height: 88vh; display: grid; grid-template-columns: 1.05fr 1fr; animation: modalIn .5s cubic-bezier(.16,1,.3,1) both; box-shadow: 0 60px 120px -40px rgba(0,0,0,0.6);">
+        <div style="position: relative; background: {{ modal.colorHex }}; transition: background .5s cubic-bezier(.16,1,.3,1); min-height: 360px; display: flex; align-items: flex-end; padding: 26px; overflow: hidden;">
+          <div style="position: absolute; inset: 0; opacity: 0.92;">{{ modal.imgEl }}</div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.5));"></div>
+          <span style="position: absolute; top: 22px; left: 22px; z-index: 2; font-size: 11px; font-weight: 600; color: {{ modal.tagColor }}; background: {{ modal.tagBg }}; padding: 6px 12px; border-radius: 100px; letter-spacing: 0.04em;">{{ modal.tag }}</span>
+          <div style="position: relative; z-index: 2; color: #fff;">
+            <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em;">{{ modal.name }}</div>
+            <div style="font-size: 14px; opacity: 0.85; margin-top: 2px;">{{ modal.type }}</div>
+          </div>
+        </div>
+        <div style="padding: 30px 32px; display: flex; flex-direction: column; overflow-y: auto;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+            <div>
+              <div style="font-size: 12px; color: #86868b; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;">Konfigurator</div>
+              <div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 22px; margin-top: 4px;">{{ modal.name }}</div>
+            </div>
+            <button onClick="{{ closeModal }}" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); background: #fff; cursor: pointer; font-size: 18px; color: #515154; display: flex; align-items: center; justify-content: center; flex-shrink: 0;" style-hover="{ background: '#f3f3f5' }">×</button>
+          </div>
+
+          <div style="display: flex; gap: 14px; margin-top: 22px;">
+            <div style="flex: 1; background: #f7f7f9; border-radius: 14px; padding: 14px 16px;"><div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ modal.spec1 }}</div><div style="font-size: 11px; color: #a1a1a8;">{{ modal.spec1l }}</div></div>
+            <div style="flex: 1; background: #f7f7f9; border-radius: 14px; padding: 14px 16px;"><div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ modal.spec2 }}</div><div style="font-size: 11px; color: #a1a1a8;">{{ modal.spec2l }}</div></div>
+          </div>
+
+          <div style="margin-top: 24px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;"><span style="font-size: 13px; font-weight: 600;">Außenfarbe</span><span style="font-size: 13px; color: #86868b;">{{ modal.colorName }}</span></div>
+            <div style="display: flex; gap: 12px;">
+              <sc-for list="{{ modal.swatches }}" as="sw" hint-placeholder-count="5">
+                <div onClick="{{ sw.pick }}" style="width: 34px; height: 34px; border-radius: 50%; background: {{ sw.hex }}; cursor: pointer; box-shadow: 0 0 0 2px #fff, 0 0 0 4px {{ sw.ring }}; transform: {{ sw.scale }}; transition: transform .2s, box-shadow .2s; border: 1px solid rgba(0,0,0,0.1);"></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.08);">
+            <div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; font-weight: 600;">Laufzeit</span><span style="font-size: 13px; color: #515154; font-weight: 600;">{{ modal.months }} Monate</span></div>
+            <input type="range" min="12" max="72" step="6" value="{{ modal.months }}" onInput="{{ modal.setMonths }}" style="width: 100%; margin-top: 10px; accent-color: #EB0A1E; cursor: pointer;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;"><span style="font-size: 13px; font-weight: 600;">Anzahlung</span><span style="font-size: 13px; color: #515154; font-weight: 600;">{{ modal.anzahlung }}</span></div>
+            <input type="range" min="0" max="20000" step="500" value="{{ modal.anzahlungRaw }}" onInput="{{ modal.setAnzahlung }}" style="width: 100%; margin-top: 10px; accent-color: #EB0A1E; cursor: pointer;">
+          </div>
+
+          <div style="margin-top: 24px; background: #111114; color: #fff; border-radius: 16px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between;">
+            <div><div style="font-size: 12px; color: rgba(255,255,255,0.6);">Finanzierung ab</div><div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: 28px; line-height: 1;">{{ modal.monthly }}<span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.6);"> /Mon.</span></div></div>
+            <div style="text-align: right;"><div style="font-size: 12px; color: rgba(255,255,255,0.6);">Listenpreis</div><div style="font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; font-size: 18px;">{{ modal.price }}</div></div>
+          </div>
+
+          <button onClick="{{ modal.bookThis }}" style="margin-top: 16px; background: #EB0A1E; color: #fff; border: none; border-radius: 12px; padding: 15px; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif; cursor: pointer; transition: background .25s, transform .2s;" style-hover="{ background: '#c70819', transform: 'translateY(-2px)' }">Probefahrt mit diesem Modell</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    heroIdx: 0,
+    techIdx: 0,
+    storyIdx: 0,
+    serviceIdx: 0,
+    navMenu: null,
+    searchOpen: false,
+    searchQuery: '',
+    newsletterEmail: '',
+    newsletterDone: false,
+    newsletterErr: false,
+    openField: null,
+    selected: { typ: 'Alle', antrieb: 'Hybrid', budget: 'bis €45.000', verf: 'Sofort' },
+    modalIdx: null,
+    colorIdx: 0,
+    months: 48,
+    anzahlung: 5000,
+    selectedDealer: 0,
+    booking: { model: 'Toyota bZ4X', date: '', name: '', email: '', dealer: 'Göttingen' },
+    bookingErr: {},
+    booked: false,
+  };
+
+  colors = [
+    { name: 'Platinum Weiß', hex: '#eceef0' },
+    { name: 'Feuerrot', hex: '#EB0A1E' },
+    { name: 'Stahlgrau', hex: '#5b6066' },
+    { name: 'Nachtschwarz', hex: '#16181b' },
+    { name: 'Tiefblau', hex: '#1c4e80' },
+  ];
+
+  modelData = [
+    { name: 'Toyota bZ4X', type: 'Vollelektrisch · SUV', tag: 'ELEKTRO', tagColor: '#fff', tagBg: '#EB0A1E', spec1: '516 km', spec1l: 'Reichweite', spec2: '204 PS', spec2l: 'Leistung', spec3: '6,9 s', spec3l: '0–100 km/h', price: '€47.490', priceNum: 47490, img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1400&q=80' },
+    { name: 'Toyota Corolla', type: 'Vollhybrid · Limousine', tag: 'HYBRID', tagColor: '#0a7d44', tagBg: 'rgba(10,125,68,0.12)', spec1: '4,5 l', spec1l: 'Verbrauch', spec2: '140 PS', spec2l: 'Leistung', spec3: '9,1 s', spec3l: '0–100 km/h', price: '€31.290', priceNum: 31290, img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=80' },
+    { name: 'Toyota RAV4', type: 'Plug-in Hybrid · SUV', tag: 'PLUG-IN', tagColor: '#0a5d9c', tagBg: 'rgba(10,93,156,0.12)', spec1: '75 km', spec1l: 'E-Reichweite', spec2: '306 PS', spec2l: 'Systemleist.', spec3: '6,0 s', spec3l: '0–100 km/h', price: '€51.690', priceNum: 51690, img: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1400&q=80' },
+    { name: 'Toyota C-HR', type: 'Vollhybrid · Crossover', tag: 'HYBRID', tagColor: '#0a7d44', tagBg: 'rgba(10,125,68,0.12)', spec1: '4,7 l', spec1l: 'Verbrauch', spec2: '198 PS', spec2l: 'Leistung', spec3: '8,3 s', spec3l: '0–100 km/h', price: '€33.990', priceNum: 33990, img: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1400&q=80' },
+    { name: 'Toyota Yaris', type: 'Vollhybrid · Kleinwagen', tag: 'HYBRID', tagColor: '#0a7d44', tagBg: 'rgba(10,125,68,0.12)', spec1: '3,8 l', spec1l: 'Verbrauch', spec2: '130 PS', spec2l: 'Leistung', spec3: '9,7 s', spec3l: '0–100 km/h', price: '€24.490', priceNum: 24490, img: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80' },
+    { name: 'Toyota Highlander', type: 'Vollhybrid · 7-Sitzer', tag: 'HYBRID', tagColor: '#0a7d44', tagBg: 'rgba(10,125,68,0.12)', spec1: '6,6 l', spec1l: 'Verbrauch', spec2: '248 PS', spec2l: 'Leistung', spec3: '8,3 s', spec3l: '0–100 km/h', price: '€59.990', priceNum: 59990, img: 'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1400&q=80' },
+  ];
+
+  dealerData = [
+    { city: 'Göttingen', addr: 'Kasseler Landstraße 25', dist: '0 km', phone: '0551 / 90 22 0', hours: 'Mo–Fr 8–18 · Sa 9–14', team: 12 },
+    { city: 'Northeim', addr: 'Industriestraße 12', dist: '21 km', phone: '05551 / 41 30', hours: 'Mo–Fr 8–18 · Sa 9–13', team: 8 },
+    { city: 'Einbeck', addr: 'Hansestraße 8', dist: '34 km', phone: '05561 / 92 14', hours: 'Mo–Fr 8–17:30', team: 6 },
+    { city: 'Duderstadt', addr: 'Eichsfelder Straße 4', dist: '28 km', phone: '05527 / 84 20', hours: 'Mo–Fr 8–18 · Sa 9–13', team: 7 },
+  ];
+
+  mapCoords = [
+    { city: 'Göttingen', x: 288, y: 352, lx: 0, ly: 21, anchor: 'middle' },
+    { city: 'Northeim', x: 300, y: 332, lx: 11, ly: -7, anchor: 'start' },
+    { city: 'Einbeck', x: 274, y: 320, lx: -11, ly: -7, anchor: 'end' },
+    { city: 'Duderstadt', x: 326, y: 358, lx: 11, ly: 4, anchor: 'start' },
+  ];
+
+  techData = [
+    { n: '01', title: 'Toyota Safety Sense', tagline: 'Aktive Sicherheit', desc: 'Pre-Collision-System, adaptiver Tempomat und Spurhalteassistent — serienmäßig in jeder Klasse. Die Augen, die nie blinzeln.', stat: '10+', statLabel: 'Assistenzsysteme serienmäßig', img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1400&q=80' },
+    { n: '02', title: 'T-Mate Connect', tagline: 'Vernetzte Dienste', desc: 'Fernsteuerung, Echtzeit-Diagnose und Live-Standort — direkt aus der MyToyota App auf Ihrem Smartphone.', stat: '24/7', statLabel: 'vernetzt über MyToyota', img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1400&q=80' },
+    { n: '03', title: 'Hybrid Intelligence', tagline: 'Selbstladender Antrieb', desc: 'Ein Antrieb, der Stadt und Langstrecke automatisch ausbalanciert — ohne Kabel, ohne Reichweitenangst.', stat: '80%', statLabel: 'elektrisches Fahren in der Stadt', img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1400&q=80' },
+  ];
+
+  serviceData = [
+    { n: '01', kicker: 'Werkstatt', title: 'Wartung & Inspektion', desc: 'Festpreis-Service nach Herstellervorgabe — transparent, planbar und mit Original-Teilen.', img: 'https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1200&q=80' },
+    { n: '02', kicker: 'Garantie', title: 'Toyota Relax Garantie', desc: 'Bis zu 10 Jahre Garantie bei jährlicher Wartung in Ihrem Autohaus — ohne Kilometerbegrenzung.', img: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80' },
+    { n: '03', kicker: 'Finanzierung', title: 'Flexible Finanzierung', desc: 'Maßgeschneiderte Leasing- und Finanzierungsmodelle für Privat- und Gewerbekunden.', img: 'https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1200&q=80' },
+    { n: '04', kicker: 'Service', title: 'Reifen & Räder', desc: 'Saisonaler Reifenwechsel, Einlagerung und Auswuchten — schnell und aus einer Hand.', img: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1200&q=80' },
+  ];
+
+  storyData = [
+    { quote: 'Vom ersten Beratungsgespräch bis zur Übergabe — absolut professionell und ehrlich. So macht Autokauf Freude.', name: 'Andrea Brand', role: 'bZ4X Fahrerin · Göttingen', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80' },
+    { quote: 'Mein Corolla läuft seit sechs Jahren ohne eine einzige Panne. Genau diese Zuverlässigkeit wollte ich.', name: 'Stefan Köhler', role: 'Corolla Fahrer · Northeim', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80' },
+    { quote: 'Der Service ist herausragend — Festpreise, faire Beratung, keine Überraschungen. Ich komme immer wieder.', name: 'Petra Lindemann', role: 'RAV4 Fahrerin · Einbeck', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80' },
+  ];
+
+  heroPngs = [
+    'https://pngimg.com/uploads/toyota/toyota_PNG1955.png',
+    'https://pngimg.com/uploads/toyota/toyota_PNG1944.png',
+    'https://pngimg.com/uploads/toyota/toyota_PNG1945.png',
+    'https://pngimg.com/uploads/toyota/toyota_PNG1947.png',
+    'https://pngimg.com/uploads/toyota/toyota_PNG1942.png',
+    'https://pngimg.com/uploads/toyota/toyota_PNG1941.png',
+  ];
+
+  euro(n) { return '€' + Math.round(n).toLocaleString('de-DE'); }
+
+  monthlyRate() {
+    const m = this.modelData[this.state.modalIdx == null ? 0 : this.state.modalIdx];
+    if (!m) return 0;
+    const principal = Math.max(0, m.priceNum - this.state.anzahlung);
+    const annual = 0.039, mr = annual / 12, n = this.state.months;
+    const rate = principal * (mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1);
+    return rate;
+  }
+
+  validateBooking() {
+    const b = this.state.booking, err = {};
+    if (!b.name.trim()) err.name = 1;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) err.email = 1;
+    if (!b.date) err.date = 1;
+    return err;
+  }
+
+  fieldDefs = [
+    { key: 'typ', label: 'Fahrzeugtyp', options: ['Alle', 'SUV', 'Limousine', 'Kompakt', 'Kleinwagen'] },
+    { key: 'antrieb', label: 'Antrieb', options: ['Alle', 'Vollhybrid', 'Plug-in Hybrid', 'Vollelektrisch'] },
+    { key: 'budget', label: 'Budget', options: ['bis €30.000', 'bis €45.000', 'bis €60.000', 'Kein Limit'] },
+    { key: 'verf', label: 'Verfügbarkeit', options: ['Sofort', 'Bis 3 Monate', 'Alle'] },
+  ];
+
+  computeCount() {
+    const s = this.state.selected;
+    let n = 14;
+    if (s.typ !== 'Alle') n -= 5;
+    if (s.antrieb === 'Vollelektrisch') n -= 7;
+    else if (s.antrieb === 'Plug-in Hybrid') n -= 8;
+    if (s.budget === 'bis €30.000') n -= 6;
+    else if (s.budget === 'bis €45.000') n -= 2;
+    if (s.verf === 'Bis 3 Monate') n -= 1;
+    return Math.max(1, n);
+  }
+
+  renderVals() {
+    const resultCount = this.computeCount();
+    const coverImg = (src, alt) => React.createElement('img', { src, alt, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' } });
+    const avatarImg = (src, alt) => React.createElement('img', { src, alt, style: { width: '100%', height: '100%', objectFit: 'cover' } });
+    const finderFields = this.fieldDefs.map((fd) => ({
+      label: fd.label,
+      value: this.state.selected[fd.key],
+      open: this.state.openField === fd.key,
+      zindex: this.state.openField === fd.key ? 40 : 1,
+      caret: this.state.openField === fd.key ? 'rotate(180deg)' : 'rotate(0deg)',
+      borderColor: this.state.openField === fd.key ? '#EB0A1E' : 'transparent',
+      toggle: () => this.setState((st) => ({ openField: st.openField === fd.key ? null : fd.key })),
+      options: fd.options.map((o) => ({
+        label: o,
+        check: this.state.selected[fd.key] === o ? 1 : 0,
+        color: this.state.selected[fd.key] === o ? '#EB0A1E' : '#1d1d1f',
+        bg: this.state.selected[fd.key] === o ? 'rgba(235,10,30,0.06)' : 'transparent',
+        select: () => this.setState((st) => ({ selected: { ...st.selected, [fd.key]: o }, openField: null })),
+      })),
+    }));
+    return {
+      root: (el) => { this.rootEl = el; },
+      nav: (el) => { this.navEl = el; },
+      heroBg: (el) => { this.heroBgEl = el; },
+      heroImg: (el) => { this.heroImgEl = el; },
+      elecGlow: (el) => { this.elecGlowEl = el; },
+      progress: (el) => { this.progressEl = el; },
+      floatA: (el) => { this.floatAEl = el; },
+      marquee: (el) => { this.marqueeEl = el; },
+      heroSec: (el) => { this.heroSecEl = el; },
+      heroStage: (el) => { this.heroStageEl = el; },
+      heroProgEl: (el) => { this.heroProgEl = el; },
+
+      // ---- Interactive hero showcase ----
+      heroCount: this.modelData.length,
+      heroModel: this.modelData[this.state.heroIdx],
+      heroIndexLabel: String(this.state.heroIdx + 1).padStart(2, '0') + ' / ' + String(this.modelData.length).padStart(2, '0'),
+      heroBigNum: String(this.state.heroIdx + 1),
+      heroNameEl: React.createElement('h1', {
+        key: 'hn' + this.state.heroIdx,
+        style: { fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: 'clamp(54px, 7vw, 122px)', lineHeight: 0.9, letterSpacing: '-0.04em', color: '#0e0e10', margin: 0, animation: 'heroTextIn .85s cubic-bezier(.16,1,.3,1) both' },
+      }, this.modelData[this.state.heroIdx].name.replace('Toyota ', '')),
+      heroSpecsEl: (() => {
+        const m = this.modelData[this.state.heroIdx];
+        const specs = [[m.spec1, m.spec1l], [m.spec2, m.spec2l], [m.spec3, m.spec3l]];
+        return React.createElement('div', { key: 'hs' + this.state.heroIdx, style: { display: 'flex', width: '100%' } },
+          specs.map((s, k) => React.createElement('div', {
+            key: k,
+            style: { flex: 1, padding: k > 0 ? '18px 0 18px 22px' : '18px 0', borderLeft: k > 0 ? '1px solid rgba(0,0,0,0.1)' : 'none', animation: 'heroFadeIn .6s cubic-bezier(.16,1,.3,1) both', animationDelay: (k * 90) + 'ms' },
+          }, [
+            React.createElement('div', { key: 'v', style: { fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 700, fontSize: '24px', letterSpacing: '-0.02em', color: '#0e0e10' } }, s[0]),
+            React.createElement('div', { key: 'l', style: { fontSize: '12px', color: '#86868b', marginTop: '3px' } }, s[1]),
+          ])));
+      })(),
+      heroImages: this.modelData.map((m, i) => ({
+        ref: (el) => { if (el) { (this.heroLayers || (this.heroLayers = []))[i] = el; } },
+        imgEl: React.createElement('img', { src: this.heroPngs[i], alt: m.name, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center center', padding: '6% 5% 8% 5%' } }),
+        opacity: i === this.state.heroIdx ? 1 : 0,
+        transform: i === this.state.heroIdx ? 'scale(1)' : 'scale(1.08)',
+      })),
+      heroSwitch: this.modelData.map((m, i) => {
+        const active = i === this.state.heroIdx;
+        return {
+          short: m.name.replace('Toyota ', ''),
+          color: active ? '#fff' : '#515154',
+          bg: active ? '#111114' : 'rgba(255,255,255,0.6)',
+          border: active ? '#111114' : 'rgba(0,0,0,0.12)',
+          go: () => this.heroGo(i),
+        };
+      }),
+      heroNext: () => this.heroGo((this.state.heroIdx + 1) % this.modelData.length),
+      heroPrev: () => this.heroGo((this.state.heroIdx - 1 + this.modelData.length) % this.modelData.length),
+      openHeroModel: () => this.setState({ modalIdx: this.state.heroIdx, colorIdx: 0, months: 48, anzahlung: 5000 }),
+      resultCount,
+      finderFields,
+      search: () => { const el = document.getElementById('modelle'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); },
+
+      // ---- Configurator modal ----
+      modalOpen: this.state.modalIdx != null,
+      modal: (() => {
+        const i = this.state.modalIdx;
+        if (i == null) return null;
+        const m = this.modelData[i];
+        const col = this.colors[this.state.colorIdx];
+        return {
+          ...m,
+          imgEl: coverImg(m.img, m.name),
+          colorName: col.name,
+          colorHex: col.hex,
+          months: this.state.months,
+          anzahlung: this.euro(this.state.anzahlung),
+          anzahlungRaw: this.state.anzahlung,
+          monthly: this.euro(this.monthlyRate()),
+          swatches: this.colors.map((c, ci) => ({
+            hex: c.hex,
+            ring: ci === this.state.colorIdx ? '#EB0A1E' : 'transparent',
+            scale: ci === this.state.colorIdx ? 'scale(1.15)' : 'scale(1)',
+            pick: () => this.setState({ colorIdx: ci }),
+          })),
+          setMonths: (e) => this.setState({ months: parseInt(e.target.value, 10) }),
+          setAnzahlung: (e) => this.setState({ anzahlung: parseInt(e.target.value, 10) }),
+          bookThis: () => this.setState((st) => ({ modalIdx: null, booking: { ...st.booking, model: m.name } }), () => { const el = document.getElementById('probefahrt'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: 'smooth' }); }),
+        };
+      })(),
+      closeModal: () => this.setState({ modalIdx: null }),
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+
+      // ---- Booking form ----
+      booking: this.state.booking,
+      booked: this.state.booked,
+      bookingFormVisible: !this.state.booked,
+      bookModels: this.modelData.map((m) => m.name),
+      bookDealers: this.dealerData.map((d) => d.city),
+      nameBorder: this.state.bookingErr.name ? '#EB0A1E' : 'rgba(0,0,0,0.12)',
+      emailBorder: this.state.bookingErr.email ? '#EB0A1E' : 'rgba(0,0,0,0.12)',
+      dateBorder: this.state.bookingErr.date ? '#EB0A1E' : 'rgba(0,0,0,0.12)',
+      setBookModel: (e) => { const v = e.target.value; this.setState((st) => ({ booking: { ...st.booking, model: v } })); },
+      setBookName: (e) => { const v = e.target.value; this.setState((st) => ({ booking: { ...st.booking, name: v }, bookingErr: { ...st.bookingErr, name: 0 } })); },
+      setBookEmail: (e) => { const v = e.target.value; this.setState((st) => ({ booking: { ...st.booking, email: v }, bookingErr: { ...st.bookingErr, email: 0 } })); },
+      setBookDate: (e) => { const v = e.target.value; this.setState((st) => ({ booking: { ...st.booking, date: v }, bookingErr: { ...st.bookingErr, date: 0 } })); },
+      setBookDealer: (e) => { const v = e.target.value; this.setState((st) => ({ booking: { ...st.booking, dealer: v } })); },
+      submitBooking: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const err = this.validateBooking();
+        if (Object.keys(err).length) { this.setState({ bookingErr: err }); return; }
+        this.setState({ bookingErr: {}, booked: true });
+      },
+      resetBooking: () => this.setState({ booked: false, booking: { model: 'Toyota bZ4X', date: '', name: '', email: '', dealer: 'Göttingen' } }),
+
+      // ---- Navigation ----
+      utilLinks: [
+        { label: 'Kontakt', href: '#haendler' },
+        { label: 'Karriere', href: '#' },
+        { label: 'Mein Toyota', href: '#' },
+      ],
+      navItems: (() => {
+        const items = [
+          { label: 'Modelle', href: '#modelle', menu: 'modelle' },
+          { label: 'Elektrifizierung', href: '#elektro' },
+          { label: 'Service', href: '#service', menu: 'service' },
+          { label: 'Angebote', href: '#finder' },
+          { label: 'Händler', href: '#haendler' },
+          { label: 'Technologie', href: '#technologie' },
+        ];
+        return items.map((it) => {
+          const active = this.state.navMenu === it.menu && !!it.menu;
+          return {
+            label: it.label,
+            href: it.href,
+            hasMenu: !!it.menu,
+            caret: active ? 'rotate(180deg)' : 'rotate(0deg)',
+            color: active ? '#EB0A1E' : '#1d1d1f',
+            bg: active ? '#f5f5f7' : 'transparent',
+            enter: () => this.setState({ navMenu: it.menu || null }),
+            click: () => { if (it.menu) this.setState((s) => ({ navMenu: s.navMenu === it.menu ? null : it.menu })); else this.setState({ navMenu: null }); },
+          };
+        });
+      })(),
+      menuOpen: this.state.navMenu != null,
+      showModelMenu: this.state.navMenu === 'modelle',
+      showServiceMenu: this.state.navMenu === 'service',
+      closeMenu: () => this.setState({ navMenu: null }),
+      keepMenu: () => {},
+      goFinder: () => { this.setState({ navMenu: null }); const el = document.getElementById('finder'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); },
+
+      // ---- Search overlay ----
+      searchOpen: this.state.searchOpen,
+      searchQuery: this.state.searchQuery,
+      openSearch: () => { this.setState({ searchOpen: true, navMenu: null }, () => { if (this.searchInputEl) this.searchInputEl.focus(); }); },
+      closeSearch: () => this.setState({ searchOpen: false }),
+      searchInput: (el) => { this.searchInputEl = el; },
+      setSearch: (e) => { const v = e.target.value; this.setState({ searchQuery: v }); },
+      searchTags: (() => {
+        const tags = ['SUV', 'Elektro', 'Hybrid', 'Plug-in', 'Kompakt', 'Limousine', 'bZ4X', 'RAV4'];
+        const q = this.state.searchQuery.trim().toLowerCase();
+        return tags.map((t) => {
+          const active = q === t.toLowerCase();
+          return {
+            label: t,
+            color: active ? '#EB0A1E' : '#424245',
+            bg: active ? 'rgba(235,10,30,0.07)' : '#f7f7f9',
+            border: active ? '#EB0A1E' : 'rgba(0,0,0,0.08)',
+            click: () => this.setState({ searchQuery: t }),
+          };
+        });
+      })(),
+      searchResults: (() => {
+        const q = this.state.searchQuery.trim().toLowerCase();
+        const map = { elektro: 'elektrisch', 'plug-in': 'plug-in', phev: 'plug-in', ev: 'elektrisch' };
+        const norm = map[q] || q;
+        const list = this.modelData.map((m, i) => ({ m, i })).filter(({ m }) => {
+          if (!norm) return true;
+          return (m.name + ' ' + m.type + ' ' + m.tag).toLowerCase().includes(norm);
+        });
+        return list.map(({ m, i }) => ({
+          name: m.name,
+          type: m.type,
+          price: m.price,
+          imgEl: React.createElement('img', { src: m.img, alt: m.name, style: { width: '100%', height: '100%', objectFit: 'cover' } }),
+          open: () => this.setState({ searchOpen: false, modalIdx: i, colorIdx: 0, months: 48, anzahlung: 5000 }),
+        }));
+      })(),
+      searchCountLabel: (() => {
+        const q = this.state.searchQuery.trim().toLowerCase();
+        const map = { elektro: 'elektrisch', ev: 'elektrisch' };
+        const norm = map[q] || q;
+        const n = this.modelData.filter((m) => !norm || (m.name + ' ' + m.type + ' ' + m.tag).toLowerCase().includes(norm)).length;
+        return n + (n === 1 ? ' Modell' : ' Modelle');
+      })(),
+      searchEmpty: (() => {
+        const q = this.state.searchQuery.trim().toLowerCase();
+        const map = { elektro: 'elektrisch', ev: 'elektrisch' };
+        const norm = map[q] || q;
+        return !!norm && this.modelData.filter((m) => (m.name + ' ' + m.type + ' ' + m.tag).toLowerCase().includes(norm)).length === 0;
+      })(),
+      megaCols: (() => {
+        const byType = (kw) => this.modelData.map((m, i) => ({ m, i })).filter(({ m }) => m.type.toLowerCase().includes(kw));
+        const mk = (arr) => arr.map(({ m, i }) => ({
+          name: m.name.replace('Toyota ', ''),
+          tag: m.tag === 'ELEKTRO' ? 'EV' : (m.tag === 'PLUG-IN' ? 'PHEV' : 'HEV'),
+          click: () => this.setState({ navMenu: null, modalIdx: i, colorIdx: 0, months: 48, anzahlung: 5000 }),
+        }));
+        return [
+          { head: 'SUV & Crossover', items: mk(this.modelData.map((m, i) => ({ m, i })).filter(({ m }) => /SUV|Crossover|7-Sitzer/.test(m.type))) },
+          { head: 'Limousine & Kompakt', items: mk(this.modelData.map((m, i) => ({ m, i })).filter(({ m }) => /Limousine|Kleinwagen/.test(m.type))) },
+          { head: 'Elektro & Hybrid', items: mk(this.modelData.map((m, i) => ({ m, i })).filter(({ m }) => /Elektrisch|Plug-in/.test(m.type))) },
+          { head: 'Schnellzugriff', items: [
+            { name: 'Alle Modelle', tag: '14', click: () => this.setState({ navMenu: null }, () => { const el = document.getElementById('modelle'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }) },
+            { name: 'Gebrauchtwagen', tag: '', click: () => this.setState({ navMenu: null }) },
+            { name: 'Konfigurator', tag: '', click: () => this.setState({ navMenu: null, modalIdx: 0, colorIdx: 0, months: 48, anzahlung: 5000 }) },
+            { name: 'Probefahrt', tag: '', click: () => this.setState({ navMenu: null }, () => { const el = document.getElementById('probefahrt'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }) },
+          ] },
+        ];
+      })(),
+      megaFeatured: {
+        name: this.modelData[0].name,
+        imgEl: React.createElement('img', { src: this.modelData[0].img, alt: this.modelData[0].name, style: { width: '100%', height: '100%', objectFit: 'cover' } }),
+        click: () => this.setState({ navMenu: null, modalIdx: 0, colorIdx: 0, months: 48, anzahlung: 5000 }),
+      },
+      serviceMenu: this.serviceData.map((s) => ({
+        n: s.n, title: s.title, desc: s.desc,
+        click: () => this.setState({ navMenu: null }, () => { const el = document.getElementById('service'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }),
+      })),
+
+      quickChips: [
+        { label: 'Vollelektrisch', field: 'antrieb', val: 'Vollelektrisch' },
+        { label: 'SUV', field: 'typ', val: 'SUV' },
+        { label: 'Kompakt', field: 'typ', val: 'Kompakt' },
+        { label: 'Plug-in Hybrid', field: 'antrieb', val: 'Plug-in Hybrid' },
+        { label: 'Vollhybrid', field: 'antrieb', val: 'Vollhybrid' },
+        { label: 'bis €30.000', field: 'budget', val: 'bis €30.000' },
+      ].map((c) => {
+        const active = this.state.selected[c.field] === c.val;
+        return {
+          label: c.label,
+          color: active ? '#EB0A1E' : '#424245',
+          bg: active ? 'rgba(235,10,30,0.06)' : '#fff',
+          border: active ? '#EB0A1E' : 'rgba(0,0,0,0.1)',
+          select: () => this.setState((st) => ({ selected: { ...st.selected, [c.field]: c.val } })),
+        };
+      }),
+
+      models: this.modelData.map((m, i) => ({
+        ...m,
+        imgEl: coverImg(m.img, m.name),
+        idxLabel: String(i + 1).padStart(2, '0'),
+        open: () => this.setState({ modalIdx: i, colorIdx: 0, months: 48, anzahlung: 5000 }),
+      })),
+      railEl: (el) => { this.railEl = el; },
+      railProgEl: (el) => { this.railProgEl = el; },
+      railPrev: () => this.scrollRail(-1),
+      railNext: () => this.scrollRail(1),
+
+      elecStats: [
+        { value: '90%', to: '90', prefix: '', suffix: '%', label: 'unserer Modelle elektrifiziert verfügbar' },
+        { value: '516 km', to: '516', prefix: '', suffix: ' km', label: 'maximale elektrische Reichweite' },
+        { value: '30 Min', to: '30', prefix: '', suffix: ' Min', label: 'Schnellladung von 10 auf 80%' },
+        { value: '10 J.', to: '10', prefix: '', suffix: ' J.', label: 'Garantie auf die Hybridbatterie' },
+      ],
+
+      marqueeItems: [
+        { text: 'Hybrid', color: '#111114' }, { text: 'Vollelektrisch', color: '#86868b' },
+        { text: 'Plug-in', color: '#111114' }, { text: 'Toyota Safety Sense', color: '#86868b' },
+        { text: 'Relax Garantie', color: '#111114' }, { text: 'German Precision', color: '#86868b' },
+        { text: 'Hybrid', color: '#111114' }, { text: 'Vollelektrisch', color: '#86868b' },
+        { text: 'Plug-in', color: '#111114' }, { text: 'Toyota Safety Sense', color: '#86868b' },
+        { text: 'Relax Garantie', color: '#111114' }, { text: 'German Precision', color: '#86868b' },
+      ],
+
+      serviceActive: this.serviceData[this.state.serviceIdx],
+      serviceImages: this.serviceData.map((s, i) => ({
+        imgEl: coverImg(s.img, s.title),
+        opacity: i === this.state.serviceIdx ? 1 : 0,
+        scale: i === this.state.serviceIdx ? 'scale(1)' : 'scale(1.08)',
+      })),
+      serviceList: this.serviceData.map((s, i) => {
+        const active = i === this.state.serviceIdx;
+        return {
+          n: s.n, title: s.title, desc: s.desc,
+          numColor: active ? '#EB0A1E' : '#b3b8bf',
+          titleColor: active ? '#0e0e10' : '#888d95',
+          arrowColor: active ? '#EB0A1E' : '#cfd3d9',
+          arrowShift: active ? '6px' : '0px',
+          shift: active ? '8px' : '0px',
+          barScale: active ? 1 : 0,
+          descMax: active ? '90px' : '0px',
+          descOp: active ? 1 : 0,
+          descMargin: active ? '10px' : '0px',
+          hover: () => this.setState({ serviceIdx: i }),
+        };
+      }),
+
+      dealers: this.dealerData.map((d, i) => {
+        const active = this.state.selectedDealer === i;
+        return {
+          ...d,
+          bg: active ? '#111114' : '#fff',
+          fg: active ? '#fff' : '#111114',
+          distColor: active ? '#ff5a6a' : '#EB0A1E',
+          addrColor: active ? 'rgba(255,255,255,0.6)' : '#86868b',
+          select: () => this.setState({ selectedDealer: i }),
+        };
+      }),
+      activeDealer: this.dealerData[this.state.selectedDealer],
+
+      // ---- Live map embed (recenters on selected dealer) ----
+      mapSrc: (() => {
+        const d = this.dealerData[this.state.selectedDealer];
+        const q = encodeURIComponent(d.addr + ', ' + d.city + ', Deutschland');
+        return 'https://maps.google.com/maps?q=' + q + '&z=14&output=embed';
+      })(),
+
+      // ---- Interactive technology showcase ----
+      techActive: this.techData[this.state.techIdx],
+      techIndexLabel: String(this.state.techIdx + 1).padStart(2, '0') + ' / ' + String(this.techData.length).padStart(2, '0'),
+      techProg: (el) => { this.techProgEl = el; },
+      techImages: this.techData.map((t, i) => ({
+        imgEl: coverImg(t.img, t.title),
+        opacity: i === this.state.techIdx ? 1 : 0,
+        scale: i === this.state.techIdx ? 'scale(1)' : 'scale(1.07)',
+      })),
+      techStatEl: React.createElement('div', { key: 'ts' + this.state.techIdx, style: { animation: 'heroFadeIn .6s cubic-bezier(.16,1,.3,1) both' } }, [
+        React.createElement('div', { key: 'v', style: { fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: 'clamp(40px,5vw,68px)', letterSpacing: '-0.03em', lineHeight: 1, color: '#fff' } }, this.techData[this.state.techIdx].stat),
+        React.createElement('div', { key: 'l', style: { fontSize: '14px', color: 'rgba(255,255,255,0.7)', marginTop: '8px', maxWidth: '22ch' } }, this.techData[this.state.techIdx].statLabel),
+      ]),
+      techList: this.techData.map((t, i) => {
+        const active = i === this.state.techIdx;
+        return {
+          n: t.n, title: t.title, tagline: t.tagline, desc: t.desc,
+          numColor: active ? '#EB0A1E' : '#9aa0a8',
+          titleColor: active ? '#0e0e10' : '#9aa0a8',
+          descMax: active ? '120px' : '0px',
+          descOpacity: active ? 1 : 0,
+          descMargin: active ? '10px' : '0px',
+          rowBorder: active ? '#EB0A1E' : 'rgba(0,0,0,0.1)',
+          select: () => this.techGo(i),
+        };
+      }),
+
+      // ---- Customer-story carousel ----
+      storyActive: this.storyData[this.state.storyIdx],
+      storyQuoteEl: React.createElement('p', { key: 'sq' + this.state.storyIdx, style: { fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 'clamp(26px,3.4vw,46px)', lineHeight: 1.18, letterSpacing: '-0.02em', color: '#0e0e10', margin: 0, animation: 'heroFadeIn .7s cubic-bezier(.16,1,.3,1) both' } }, '\u201E' + this.storyData[this.state.storyIdx].quote + '\u201C'),
+      storyAvatarEl: React.createElement('div', { key: 'sa' + this.state.storyIdx, style: { width: '100%', height: '100%', animation: 'heroFadeIn .7s ease both' } }, avatarImg(this.storyData[this.state.storyIdx].avatar, this.storyData[this.state.storyIdx].name)),
+      storyDots: this.storyData.map((s, i) => {
+        const active = i === this.state.storyIdx;
+        return {
+          w: active ? '30px' : '8px',
+          bg: active ? '#EB0A1E' : 'rgba(0,0,0,0.16)',
+          go: () => this.setState({ storyIdx: i }),
+        };
+      }),
+      storyNext: () => this.setState((st) => ({ storyIdx: (st.storyIdx + 1) % this.storyData.length })),
+      storyPrev: () => this.setState((st) => ({ storyIdx: (st.storyIdx - 1 + this.storyData.length) % this.storyData.length })),
+
+      socials: ['IG', 'FB', 'YT', 'IN'],
+      footerMark: (el) => { this.footerMarkEl = el; },
+      footerHours: [
+        { day: 'Mo – Fr', time: '08:00 – 18:00' },
+        { day: 'Samstag', time: '09:00 – 14:00' },
+        { day: 'Sonntag', time: 'Geschlossen' },
+      ],
+      footerLegal: ['Impressum', 'Datenschutz', 'AGB', 'Cookie-Einstellungen'],
+      newsletterEmail: this.state.newsletterEmail,
+      newsletterDone: this.state.newsletterDone,
+      newsletterFormVisible: !this.state.newsletterDone,
+      newsletterBorder: this.state.newsletterErr ? '#EB0A1E' : 'rgba(255,255,255,0.16)',
+      setNewsletter: (e) => { const v = e.target.value; this.setState({ newsletterEmail: v, newsletterErr: false }); },
+      submitNewsletter: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(this.state.newsletterEmail);
+        if (!ok) { this.setState({ newsletterErr: true }); return; }
+        this.setState({ newsletterDone: true, newsletterErr: false });
+      },
+      footerCols: [
+        { head: 'Fahrzeuge', items: ['Neuwagen', 'Gebrauchtwagen', 'Elektro & Hybrid', 'Gewerbekunden', 'Konfigurator'] },
+        { head: 'Service', items: ['Termin buchen', 'Wartung', 'Garantie', 'Reifenservice', 'Ersatzteile'] },
+        { head: 'Autohaus', items: ['Über uns', 'Karriere', 'Standorte', 'Kontakt', 'Probefahrt'] },
+      ],
+    };
+  }
+
+  heroGo(i) { this.setState({ heroIdx: i }); }
+
+  techGo(i) { this.setState({ techIdx: i }); }
+
+  scrollRail(dir) {
+    const el = this.railEl;
+    if (!el) return;
+    const card = el.querySelector('[data-reveal]');
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.5;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+
+  _updateRailProg() {
+    const el = this.railEl, bar = this.railProgEl;
+    if (!el || !bar) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const frac = max > 0 ? el.scrollLeft / max : 0;
+    const visible = el.clientWidth / el.scrollWidth;
+    const w = Math.max(0.12, visible);
+    bar.style.width = (w * 100) + '%';
+    bar.style.marginLeft = (frac * (1 - w) * 100) + '%';
+  }
+
+  _scheduleTech() {
+    clearTimeout(this._techT);
+    this._techT = setTimeout(() => {
+      this.setState((s) => ({ techIdx: (s.techIdx + 1) % this.techData.length }));
+    }, 5000);
+  }
+
+  _restartTechProg() {
+    const el = this.techProgEl;
+    if (!el) return;
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = 'heroProg 5000ms linear forwards';
+  }
+
+  _scheduleStory() {
+    clearTimeout(this._storyT);
+    this._storyT = setTimeout(() => {
+      this.setState((s) => ({ storyIdx: (s.storyIdx + 1) % this.storyData.length }));
+    }, 6000);
+  }
+
+  _scheduleHero() {
+    clearTimeout(this._heroT);
+    if (this._heroPaused) return;
+    this._heroT = setTimeout(() => {
+      this.setState((s) => ({ heroIdx: (s.heroIdx + 1) % this.modelData.length }));
+    }, 5200);
+  }
+
+  _restartProg() {
+    const el = this.heroProgEl;
+    if (!el) return;
+    el.style.animation = 'none';
+    // force reflow so the animation restarts
+    void el.offsetWidth;
+    el.style.animation = this._heroPaused ? 'none' : 'heroProg 5200ms linear forwards';
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (!prevState) return;
+    if (prevState.heroIdx !== this.state.heroIdx) {
+      this._restartProg();
+      this._scheduleHero();
+    }
+    if (prevState.techIdx !== this.state.techIdx) {
+      this._restartTechProg();
+      this._scheduleTech();
+    }
+    if (prevState.storyIdx !== this.state.storyIdx) {
+      this._scheduleStory();
+    }
+  }
+
+  componentDidMount() {
+    if (this._mounted) return;
+    this._mounted = true;
+    // Start hero autoplay + progress
+    this._heroPaused = false;
+    this._scheduleHero();
+    this._restartProg();
+    this._scheduleTech();
+    this._restartTechProg();
+    this._scheduleStory();
+
+    // Models rail progress
+    if (this.railEl) {
+      this._onRailScroll = () => this._updateRailProg();
+      this.railEl.addEventListener('scroll', this._onRailScroll, { passive: true });
+      this._updateRailProg();
+    }
+    // Scroll reveals — toggle data-shown (CSS handles opacity, survives React re-render)
+    const reveal = (el) => el.setAttribute('data-shown', '');
+    const els = this.rootEl ? this.rootEl.querySelectorAll('[data-reveal]') : [];
+    // Stagger siblings that share a parent
+    const groups = new Map();
+    els.forEach((el) => {
+      const p = el.parentElement;
+      if (!groups.has(p)) groups.set(p, 0);
+      const i = groups.get(p);
+      if (i > 0) el.style.setProperty('--rd', Math.min(i * 85, 420) + 'ms');
+      groups.set(p, i + 1);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+    // fallback — guarantee everything is visible
+    this._fallback = setTimeout(() => { els.forEach(reveal); }, 2600);
+
+    // Count-up animation when numbers scroll into view
+    const runCount = (el) => {
+      const to = parseFloat(el.getAttribute('data-to'));
+      if (isNaN(to)) return;
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const dur = 1400, start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(to * eased);
+        el.textContent = prefix + val + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const counters = this.rootEl ? this.rootEl.querySelectorAll('[data-countup]') : [];
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => cio.observe(el));
+    this._cio = cio;
+
+    // Section-header clip-wipe reveal (adds motion as each section enters)
+    const heads = this.rootEl ? this.rootEl.querySelectorAll('section h2') : [];
+    heads.forEach((h) => {
+      h.style.clipPath = 'inset(0 0 100% 0)';
+      h.style.webkitClipPath = 'inset(0 0 100% 0)';
+      h.style.opacity = '0';
+    });
+    const hio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const h = e.target;
+          h.style.transition = 'clip-path 1s cubic-bezier(.16,1,.3,1), -webkit-clip-path 1s cubic-bezier(.16,1,.3,1), opacity .8s ease';
+          h.style.clipPath = 'inset(0 0 -10% 0)';
+          h.style.webkitClipPath = 'inset(0 0 -10% 0)';
+          h.style.opacity = '1';
+          hio.unobserve(h);
+        }
+      });
+    }, { threshold: 0.3 });
+    heads.forEach((h) => hio.observe(h));
+    this._hio = hio;
+    // fallback for headings
+    this._headFallback = setTimeout(() => {
+      heads.forEach((h) => { h.style.clipPath = 'inset(0 0 -10% 0)'; h.style.webkitClipPath = 'inset(0 0 -10% 0)'; h.style.opacity = '1'; });
+    }, 2800);
+
+    // Section anchors for active-link tracking
+    this._sections = ['modelle', 'elektro', 'service', 'haendler', 'technologie'].map((id) => document.getElementById(id)).filter(Boolean);
+    this._navLinks = this.navEl ? [...this.navEl.querySelectorAll('[data-navlinks] a[href^="#"]')] : [];
+    this._utilBar = this.navEl ? this.navEl.querySelector('[data-utilbar]') : null;
+    this._lastY = window.scrollY || 0;
+
+    // Parallax + nav shadow + progress + hide/show + active link
+    this._heroParY = 0;
+    this._onScroll = () => {
+      const y = window.scrollY || 0;
+      const doc = document.documentElement;
+      const max = (doc.scrollHeight - doc.clientHeight) || 1;
+      if (this.progressEl) this.progressEl.style.width = Math.min(100, (y / max) * 100) + '%';
+      this._heroParY = y;
+      if (this.heroBgEl) this.heroBgEl.style.transform = 'translateY(' + (y * 0.18) + 'px)';
+      if (this.elecGlowEl) {
+        const rect = this.elecGlowEl.parentElement.getBoundingClientRect();
+        this.elecGlowEl.style.transform = 'translateY(' + (rect.top * -0.12) + 'px)';
+      }
+      if (this.footerMarkEl) {
+        const fr = this.footerMarkEl.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const prog = Math.max(-1, Math.min(1, (vh - fr.top) / vh - 0.5));
+        this.footerMarkEl.style.transform = 'translateX(' + (prog * 60) + 'px)';
+      }
+      if (this.navEl) {
+        this.navEl.style.boxShadow = y > 30 ? '0 8px 30px -18px rgba(0,0,0,0.25)' : 'none';
+        // Sticky: always pinned at top
+        this.navEl.style.transform = 'translateY(0)';
+        // Collapse the slim utility bar once scrolled for a tighter sticky bar
+        if (this._utilBar) {
+          const collapsed = y > 60;
+          this._utilBar.style.transition = 'max-height .4s cubic-bezier(.16,1,.3,1), opacity .3s, padding .4s';
+          this._utilBar.style.overflow = 'hidden';
+          this._utilBar.style.maxHeight = collapsed ? '0px' : '40px';
+          this._utilBar.style.opacity = collapsed ? '0' : '1';
+          this._utilBar.style.paddingTop = collapsed ? '0px' : '7px';
+          this._utilBar.style.paddingBottom = collapsed ? '0px' : '7px';
+        }
+      }
+      // Active nav link
+      let activeId = null;
+      for (const sec of this._sections) {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= 140 && r.bottom > 140) { activeId = sec.id; break; }
+      }
+      this._navLinks.forEach((a) => {
+        const on = a.getAttribute('href') === '#' + activeId;
+        a.style.opacity = on ? '1' : '0.82';
+        a.style.color = on ? '#EB0A1E' : '#1d1d1f';
+      });
+      this._lastY = y;
+    };
+    this._ticking = false;
+    this._scrollHandler = () => {
+      if (this._ticking) return;
+      this._ticking = true;
+      requestAnimationFrame(() => { this._ticking = false; });
+      this._onScroll();
+    };
+    window.addEventListener('scroll', this._scrollHandler, { passive: true });
+    this._onScroll();
+    this._io = io;
+
+    // Hero pointer parallax — image stage + floating chip drift toward cursor
+    const heroSec = this.heroSecEl;
+    if (heroSec) {
+      this._activeLayer = () => (this.heroLayers ? this.heroLayers[this.state.heroIdx] : null);
+      this._onHeroMove = (ev) => {
+        const r = this.heroStageEl ? this.heroStageEl.getBoundingClientRect() : heroSec.getBoundingClientRect();
+        const dx = (ev.clientX - r.left) / r.width - 0.5;
+        const dy = (ev.clientY - r.top) / r.height - 0.5;
+        const el = this._activeLayer();
+        if (el) el.style.transform = 'scale(1.16) translate(' + (dx * -3.2) + '%,' + (dy * -3.2) + '%)';
+        if (this.floatAEl) this.floatAEl.style.transform = 'translate(' + (dx * 26) + 'px,' + (dy * 22) + 'px)';
+      };
+      this._onHeroLeave = () => {
+        const el = this._activeLayer();
+        if (el) el.style.transform = 'scale(1)';
+        if (this.floatAEl) this.floatAEl.style.transform = '';
+        this._heroPaused = false;
+        this._scheduleHero();
+        if (this.heroProgEl) this.heroProgEl.style.animationPlayState = 'running';
+      };
+      this._onHeroEnter = () => {
+        this._heroPaused = true;
+        clearTimeout(this._heroT);
+        if (this.heroProgEl) this.heroProgEl.style.animationPlayState = 'paused';
+      };
+      if (this.floatAEl) this.floatAEl.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)';
+      heroSec.addEventListener('pointermove', this._onHeroMove);
+      heroSec.addEventListener('pointerenter', this._onHeroEnter);
+      heroSec.addEventListener('pointerleave', this._onHeroLeave);
+      this._heroSec = heroSec;
+    }
+
+    // 3D tilt on cards
+    this._tiltEls = this.rootEl ? [...this.rootEl.querySelectorAll('[data-tilt]')] : [];
+    this._tiltHandlers = [];
+    this._tiltEls.forEach((el) => {
+      el.style.transition = 'transform .25s cubic-bezier(.16,1,.3,1), box-shadow .4s';
+      const move = (ev) => {
+        const r = el.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width - 0.5;
+        const py = (ev.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(900px) rotateX(' + (py * -6) + 'deg) rotateY(' + (px * 8) + 'deg) translateY(-8px)';
+      };
+      const leave = () => { el.style.transform = ''; };
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerleave', leave);
+      this._tiltHandlers.push([el, move, leave]);
+    });
+
+    // (magnetic button animation removed per request)
+    this._magHandlers = [];
+
+    // Close finder dropdowns on outside click
+    this._onDocClick = (e) => {
+      if (this.state.openField == null) return;
+      const finder = document.getElementById('finder');
+      if (finder && !finder.contains(e.target)) this.setState({ openField: null });
+    };
+    document.addEventListener('click', this._onDocClick);
+
+    // Escape closes the configurator modal
+    this._onKey = (e) => { if (e.key === 'Escape') { if (this.state.modalIdx != null) this.setState({ modalIdx: null }); if (this.state.searchOpen) this.setState({ searchOpen: false }); } };
+    document.addEventListener('keydown', this._onKey);
+  }
+
+  componentWillUnmount() {
+    if (this._scrollHandler) window.removeEventListener('scroll', this._scrollHandler);
+    if (this._heroT) clearTimeout(this._heroT);
+    if (this._techT) clearTimeout(this._techT);
+    if (this._storyT) clearTimeout(this._storyT);
+    if (this.railEl && this._onRailScroll) this.railEl.removeEventListener('scroll', this._onRailScroll);
+    if (this._heroSec && this._onHeroEnter) this._heroSec.removeEventListener('pointerenter', this._onHeroEnter);
+    if (this._fallback) clearTimeout(this._fallback);
+    if (this._io) this._io.disconnect();
+    if (this._cio) this._cio.disconnect();
+    if (this._hio) this._hio.disconnect();
+    if (this._headFallback) clearTimeout(this._headFallback);
+    if (this._onDocClick) document.removeEventListener('click', this._onDocClick);
+    if (this._onKey) document.removeEventListener('keydown', this._onKey);
+    if (this._heroSec) {
+      this._heroSec.removeEventListener('pointermove', this._onHeroMove);
+      this._heroSec.removeEventListener('pointerleave', this._onHeroLeave);
+    }
+    if (this._tiltHandlers) this._tiltHandlers.forEach(([el, m, l]) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerleave', l); });
+    if (this._magHandlers) this._magHandlers.forEach(([el, m, l]) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerleave', l); });
+  }
+}
+</script>
+</body>
+</html>
